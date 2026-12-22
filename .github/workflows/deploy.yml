@@ -35,7 +35,7 @@ jobs:
             
             # Compile le projet
             - name: Construction de la page via npm
-              workflow_directory: app
+              working_directory: app
               run: npm run build
 
             # Action de page à utiliser pour migrer la page.
