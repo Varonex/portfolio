@@ -22,21 +22,19 @@ jobs:
             - name: Checkout repo
               uses: actions/checkout@v4
 
-            # Configure python 3x.
-            - name: Configure python
-              uses: actions/setup-python@v5
+            # Configure nodejs.
+            - name: Configure nodejs
+              uses: actions/setup-node@v4
               with:
-                  python-version: "3.x"
+                  node-version: "22"
 
-            # Installe zensical.
-            - name: Installation de Zensical
-              run: |
-                  pip install zensical
-
-              # Push sur github pages après compilation.
-            - name: Construction de la page via Zensical
-              run: |
-                  zensical build
+            # Installe les dépendances npm.
+            - name: Installation des dépendances
+              run: npm install
+            
+            # Compile le projet
+            - name: Construction de la page via npm
+              run: npm run build
 
             # Action de page à utiliser pour migrer la page.
             - name: Setup de la page
@@ -46,7 +44,7 @@ jobs:
             - name: Upload d'artifact
               uses: actions/upload-pages-artifact@v3
               with:
-                  path: "site"
+                  path: "dist"
 
     deploy:
         needs: build

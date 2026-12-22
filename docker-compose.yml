@@ -1,12 +1,13 @@
-name: zensical-offline-compiler
+name: react-offline-compiler
 
 services:
-    zensical:
-        image: zensical/zensical
-        container_name: portfolio-zensical
+    web:
+        build: .
+        container_name: portfolio-react
         ports:
-            - "127.0.0.1:8000:8000"
+            - "127.0.0.1:5173:5173"
         volumes:
-            - .:/docs
-        command: serve --dev-addr 0.0.0.0:8000
-        restart: unless-stopped
+            - ./app:/app
+            - /app/node_modules
+        environment:
+            - CHOKIDAR_USEPOLLING=true

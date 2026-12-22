@@ -6,9 +6,14 @@
 .vault/
 .trash/
 
-# Zensical
-.cache/
-site/
+# React
+node_modules/
+dist/
+npm-debug.log*
+*.log
+.env
+.env.local
+.env.*.local
 
 # MAC
 .DS_Store
