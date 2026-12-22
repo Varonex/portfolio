@@ -30,10 +30,12 @@ jobs:
 
             # Installe les dépendances npm.
             - name: Installation des dépendances
+              working-directory: app
               run: npm install
             
             # Compile le projet
             - name: Construction de la page via npm
+              workflow_directory: app
               run: npm run build
 
             # Action de page à utiliser pour migrer la page.
@@ -44,7 +46,7 @@ jobs:
             - name: Upload d'artifact
               uses: actions/upload-pages-artifact@v3
               with:
-                  path: "dist"
+                  path: "app/dist"
 
     deploy:
         needs: build
